@@ -13,41 +13,42 @@
 
 ## 1. Présentation générale
 
-Smart Waste & Recycling est une plateforme numérique qui facilite la gestion des déchets à l'échelle d'un quartier ou d'une ville. Elle permet au citoyen d'agir de trois façons :
+Smart Waste & Recycling est une plateforme numérique qui facilite la gestion des déchets à l'échelle d'un quartier ou d'une ville. Elle permet au citoyen d'agir de quatre façons :
 
 1.  **Signaler** un problème : dépôt sauvage, poubelle débordante, déchets encombrants.
 2.  **Participer** à la propreté de son quartier par une **collecte volontaire** de déchets (ramassage organisé par le citoyen, seul ou en groupe).
 3.  **Faire collecter ou déposer des produits recyclables** : plastique, papier et carton, verre, métal, textiles, petits appareils électroniques.
+4.  **Se rassembler** : échanger avec les autres citoyens par messagerie et **organiser ou rejoindre des événements de collecte** (nettoyage d'un parc, d'une plage, d'un quartier).
 
 La plateforme met en relation quatre catégories d'acteurs :
 
--   **Les citoyens**, qui signalent, déclarent des collectes volontaires ou demandent la collecte de produits recyclables.
--   **Les agents et administrateurs**, qui vérifient les demandes, gèrent les catégories et les règles de tri et suivent les opérations.
+-   **Les citoyens**, qui signalent, déclarent des collectes volontaires, demandent la collecte de produits recyclables, communiquent entre eux et organisent ou rejoignent des événements.
+-   **Les agents et administrateurs**, qui vérifient les demandes, gèrent les catégories, les objets et les règles de tri et suivent les opérations.
 -   **Les collecteurs et équipes**, qui organisent les interventions et confirment les collectes.
 -   **Les centres de collecte et de recyclage**, qui indiquent les types de déchets acceptés et les quantités réceptionnées.
 
-Un service d'intelligence artificielle (vision par ordinateur) analyse les photos envoyées pour suggérer une catégorie de déchet ou une situation (dépôt sauvage, poubelle débordante). Cette classification aide à orienter la demande mais ne remplace pas la validation humaine.
+Un service d'intelligence artificielle (vision par ordinateur) analyse les photos envoyées pour suggérer une catégorie de déchet ou une situation (dépôt sauvage, poubelle débordante). Cette classification aide à orienter la demande mais ne remplace pas la validation humaine. Un service de gestion des déchets joue le rôle de **moteur de décision de tri** : il indique au citoyen où jeter un objet précis, explique pourquoi et estime l'impact écologique du recyclage.
 
-L'objectif est de transformer un simple signalement ou une initiative citoyenne en action concrète : collecte, dépôt dans un point adapté ou orientation vers une filière de valorisation.
+L'objectif est de transformer un simple signalement ou une initiative citoyenne en action concrète : collecte, dépôt dans un point adapté ou orientation vers une filière de valorisation, avec une vraie dimension communautaire.
 
 ## 2. Problématique
 
-Dans de nombreuses zones urbaines, les déchets sont déposés dans des endroits inappropriés, les poubelles débordent et les déchets recyclables sont mélangés aux déchets ordinaires. Le citoyen ne sait pas toujours à qui s'adresser, comment trier ni où déposer. Les citoyens motivés qui nettoient spontanément un espace n'ont aucun cadre pour déclarer leur action ni pour faire évacuer les déchets ramassés. Les équipes de collecte manquent d'informations structurées sur la nature, la localisation et la quantité des déchets.
+Dans de nombreuses zones urbaines, les déchets sont déposés dans des endroits inappropriés, les poubelles débordent et les déchets recyclables sont mélangés aux déchets ordinaires. Le citoyen ne sait pas toujours à qui s'adresser, comment trier ni où déposer un objet précis. Les citoyens motivés qui nettoient spontanément un espace n'ont aucun cadre pour déclarer leur action, s'organiser avec d'autres volontaires ni faire évacuer les déchets ramassés. Les équipes de collecte manquent d'informations structurées sur la nature, la localisation et la quantité des déchets.
 
 Une application limitée au signalement transmet une information sans garantir qu'une action suivra. Smart Waste & Recycling couvre une partie plus large du processus :
 
 1.  Identifier et catégoriser les déchets ou le problème.
-2.  Informer le citoyen sur le tri et les consignes de séparation.
+2.  Informer le citoyen sur le tri, avec une décision claire et expliquée pour un objet donné.
 3.  Déterminer le mode de prise en charge adapté.
-4.  Organiser une collecte, accueillir une collecte volontaire ou proposer un point de dépôt.
+4.  Organiser une collecte, accueillir une collecte volontaire, un événement communautaire ou proposer un point de dépôt.
 5.  Suivre l'opération jusqu'à sa confirmation.
-6.  Enregistrer les quantités collectées et leur destination déclarée.
+6.  Enregistrer les quantités collectées, leur destination déclarée et leur impact estimé.
 
 ## 3. Objectifs du projet
 
 ### Objectif général
 
-Développer une plateforme centralisée qui facilite le signalement des problèmes liés aux déchets, la participation citoyenne (collectes volontaires), la collecte de produits recyclables et l'orientation des déchets vers des points de collecte ou des centres adaptés.
+Développer une plateforme centralisée qui facilite le signalement des problèmes liés aux déchets, la participation citoyenne (collectes volontaires, événements, échanges), la collecte de produits recyclables et l'orientation des déchets vers des points de collecte ou des centres adaptés.
 
 ### Objectifs spécifiques
 
@@ -56,16 +57,19 @@ Développer une plateforme centralisée qui facilite le signalement des problèm
 -   Permettre aux citoyens de demander la **collecte de produits recyclables** ou de trouver un point de dépôt.
 -   Collecter des informations utiles : photo, localisation, catégorie, quantité approximative, description.
 -   Utiliser un modèle d'IA pré-entraîné pour analyser les images et suggérer une catégorie ou une situation.
--   Fournir au citoyen des consignes de tri et de séparation selon la catégorie.
+-   Indiquer au citoyen **où jeter un objet précis** (recherche multilingue FR / AR / EN), avec une décision de tri expliquée et les consignes de préparation.
+-   Estimer l'**impact écologique** (CO₂, énergie, eau) des quantités recyclées.
+-   Permettre aux citoyens de **communiquer** par messagerie (messages privés, groupes, discussions liées à un événement).
+-   Permettre aux citoyens d'**organiser et de rejoindre des événements de collecte**, avec inscription, suivi de l'état et compte rendu.
 -   Distinguer les demandes de nettoyage, de collecte volontaire et de collecte de produits recyclables.
 -   Permettre aux collecteurs d'accepter, planifier et clôturer une opération.
 -   Référencer des points de dépôt et des centres de recyclage selon les catégories acceptées.
--   Suivre les statuts des demandes, informer les citoyens et conserver l'historique de leurs activités.
--   Produire des statistiques simples sur les déchets déclarés et les quantités collectées.
+-   Suivre les statuts des demandes et conserver l'historique des activités.
+-   Produire des statistiques simples sur les déchets déclarés, les quantités collectées et les événements organisés.
 
 ## 4. Périmètre fonctionnel
 
-La plateforme comporte trois parcours qui partagent les mêmes mécanismes de déclaration, de classification et de suivi.
+La plateforme comporte quatre parcours qui partagent les mêmes mécanismes de déclaration, de classification et de suivi.
 
 ### 4.1. Parcours A -- Signalement d'un problème (dont la poubelle débordante)
 
@@ -100,7 +104,7 @@ Catégories pouvant être prises en charge selon les capacités des centres réf
 5.  Le citoyen choisit une collecte à domicile ou à un point de rendez-vous, ou un point de dépôt.
 6.  Pour une collecte, un collecteur accepte la demande et confirme un créneau.
 7.  Après la collecte ou le dépôt, l'opération est marquée réalisée et la quantité réceptionnée est enregistrée.
-8.  Le citoyen reçoit une confirmation ; la quantité alimente les statistiques.
+8.  Le citoyen reçoit une confirmation ; la quantité alimente les statistiques et l'estimation d'impact.
 
 ### 4.3. Parcours C -- Collecte volontaire de déchets
 
@@ -119,14 +123,46 @@ Ce parcours permet à un citoyen de nettoyer lui-même un espace (rue, plage, pa
 
 **Important :** la plateforme ne vérifie pas par elle-même qu'une collecte volontaire a eu lieu : la validation repose sur les photos et sur l'agent. La plateforme n'attribue ni récompense ni point dans ce prototype.
 
-**Important :** la plateforme organise la mise en relation et le suivi. Elle ne réalise pas elle-même le recyclage et ne garantit pas la transformation des déchets. Le devenir des déchets est renseigné par le collecteur ou le centre de réception.
+### 4.4. Parcours D -- Communauté : messagerie et événements de collecte
+
+Ce parcours donne une dimension communautaire à l'application : les citoyens communiquent entre eux et s'organisent pour des actions collectives.
+
+**A. Messagerie entre citoyens**
+
+-   Envoyer et recevoir des messages privés.
+-   Créer des conversations entre plusieurs citoyens.
+-   Échanger des informations sur les collectes, les déchets et les points de collecte.
+-   Discuter dans un espace de discussion associé à un événement.
+-   Signaler ou bloquer un utilisateur en cas d'abus.
+
+*Exemple :* une citoyenne a publié une demande de collecte de cartons. Un volontaire intéressé lui envoie un message pour demander la quantité approximative, confirmer l'adresse et convenir d'un horaire.
+
+**B. Organisation d'événements de collecte**
+
+-   Créer un événement de collecte ou de nettoyage : titre, description, date, heure, lieu.
+-   Définir les types de déchets concernés (plastique, papier, verre...).
+-   Fixer un nombre maximal de participants.
+-   Consulter les événements à proximité.
+-   S'inscrire ou annuler sa participation ; gérer la liste des participants.
+-   Suivre l'état de l'événement : `PLANNED`, `FULL`, `IN_PROGRESS`, `COMPLETED`, `CANCELLED`.
+-   Publier un compte rendu après l'événement avec le nombre de participants et les quantités collectées.
+
+**Déroulement (exemple « Clean-up Ariana ») :**
+
+1.  Un volontaire crée l'événement « Clean-up Ariana » : samedi à 9 h, lieu, 15 participants souhaités, déchets plastiques.
+2.  Les citoyens situés à proximité découvrent l'événement.
+3.  Ils s'inscrivent et échangent dans le groupe de discussion de l'événement.
+4.  Le jour prévu, ils participent à la collecte.
+5.  À la fin, l'organisateur publie un bilan : nombre de participants et quantité collectée.
+
+**Important :** la plateforme organise la mise en relation et le suivi. Elle ne réalise pas elle-même le recyclage et ne garantit pas la transformation des déchets. Le devenir des déchets est renseigné par le collecteur ou le centre de réception. Les quantités d'un compte rendu d'événement sont déclaratives.
 
 ## 5. Acteurs et rôles
 
 | Acteur | Responsabilités |
 |---|---|
-| Citoyen | Créer un signalement (dont poubelle débordante), déclarer une collecte volontaire, demander une collecte de produits recyclables, consulter les consignes de tri et les centres, suivre ses demandes, consulter ses notifications et son historique d'activités. |
-| Agent / administrateur | Vérifier et valider les demandes, gérer les catégories et les règles de tri, gérer les collecteurs et équipes, affecter les opérations, consulter le tableau de bord. |
+| Citoyen | Créer un signalement (dont poubelle débordante), déclarer une collecte volontaire, demander une collecte de produits recyclables, rechercher où jeter un objet, consulter les consignes de tri et les centres, suivre ses demandes, échanger par messagerie, créer ou rejoindre un événement de collecte, consulter son historique d'activités. |
+| Agent / administrateur | Vérifier et valider les demandes, gérer les catégories, les objets et les règles de tri, gérer les collecteurs et équipes, affecter les opérations, modérer les signalements d'abus, consulter le tableau de bord. |
 | Collecteur | Consulter les opérations qui lui sont affectées, accepter ou refuser, confirmer un créneau, mettre à jour le statut, saisir la quantité collectée. |
 | Responsable d'un centre | Gérer les informations du centre et les catégories acceptées, confirmer les quantités réceptionnées. |
 
@@ -147,11 +183,16 @@ Pour le prototype, un même compte de démonstration peut cumuler les rôles d'a
 -   Consultation de l'historique des demandes du citoyen.
 -   Modification ou annulation tant que la demande n'est pas prise en charge.
 
-### 6.3. Catégories, règles de tri et consignes
+### 6.3. Catégories, objets, règles de tri et impact (moteur de décision de tri)
 
 -   Référentiel de catégories (plastique, verre, papier et carton, métal, textile, électronique, encombrants, déchets ordinaires...).
--   Règles de tri par catégorie et consignes de séparation (par exemple vider, aplatir, séparer).
+-   Référentiel d'**objets concrets** (boîte de pizza, pile, pot de yaourt...) avec leurs noms en français, arabe et anglais, pour une recherche multilingue.
+-   **Moteur de règles** : une règle est un « SI condition ALORS décision » ; le moteur teste les règles par ordre de priorité et applique la première qui correspond (décisions : `RECYCLER`, `POUBELLE_ORDINAIRE`, `DEPOT_DANGEREUX`, `CENTRE_UNIQUEMENT`), avec une explication affichée au citoyen.
+-   Consignes de séparation par catégorie (par exemple vider, aplatir, séparer).
 -   Informations de valorisation par catégorie, rédigées par l'équipe à partir de sources publiques citées.
+-   **Estimation d'impact écologique** : CO₂, énergie et eau économisés par kg recyclé, à partir de facteurs moyens issus de sources publiques. Ce sont des estimations.
+-   Enregistrement des recherches sans résultat pour aider l'administrateur à compléter le référentiel.
+-   Cache (Caffeine) des données très lues et rarement modifiées.
 
 ### 6.4. Analyse intelligente des images
 
@@ -180,17 +221,21 @@ Cycle d'une demande côté citoyen : `SUBMITTED → UNDER_REVIEW → ACCEPTED �
 
 Chaque centre possède : nom, adresse, localisation, catégories acceptées, contact, horaires, statut actif ou inactif. Le prototype contient quelques centres fictifs, clairement identifiés comme données de démonstration.
 
-### 6.7. Notifications et historique d'activités
+### 6.7. Messagerie et événements de collecte
 
--   Notifications de changement de statut, d'affectation, de créneau, de clôture, de réception.
--   Historique des notifications.
--   Historique des activités : signalements, collectes volontaires, demandes de collecte, dépôts effectués.
+-   Messages privés et conversations de groupe entre citoyens.
+-   Espace de discussion associé à un événement ou à une demande de collecte.
+-   Signalement et blocage d'un utilisateur en cas d'abus.
+-   Création, consultation (à proximité), inscription et annulation pour des événements de collecte.
+-   Gestion du nombre maximal de participants et de l'état de l'événement.
+-   Compte rendu après l'événement : participants et quantités collectées.
+-   Notifications dans l'application (nouveau message, inscription, changement d'état d'un événement ou d'une demande).
 
 L'envoi de SMS ou d'e-mails réels n'est pas obligatoire : les notifications peuvent être affichées dans l'application.
 
 ### 6.8. Tableau de bord et statistiques
 
-Nombre de signalements (dont poubelles débordantes) ouverts et clôturés, de collectes volontaires déclarées et validées, de collectes de produits recyclables réalisées, répartition par catégorie, quantités estimées et réellement collectées ou réceptionnées. Les quantités collectées ne sont pas des quantités recyclées : ce sont des quantités déclarées ou réceptionnées.
+Nombre de signalements (dont poubelles débordantes) ouverts et clôturés, de collectes volontaires déclarées et validées, de collectes de produits recyclables réalisées, d'événements de collecte organisés et de participants, répartition par catégorie, quantités estimées et réellement collectées ou réceptionnées, impact écologique estimé. Les quantités collectées ne sont pas des quantités recyclées : ce sont des quantités déclarées ou réceptionnées.
 
 ## 7. Architecture microservices
 
@@ -201,8 +246,8 @@ L'application suit une architecture de **six microservices** : cinq microservice
 | 1 | Waste Reporting Service | Individuel | Membre 1 |
 | 2 | Collection Management Service | Individuel | Membre 2 |
 | 3 | Recycling Center Service | Individuel | Membre 3 |
-| 4 | Waste Management Service | Individuel | Membre 4 |
-| 5 | Notification & User Activity Service | Individuel | Membre 5 |
+| 4 | Waste Management Service (moteur de décision de tri) | Individuel | Membre 4 |
+| 5 | Community Messaging & Events Service | Individuel | Membre 5 |
 | 6 | AI Waste Intelligence Service | Collectif, technologie avancée | Les cinq membres |
 
 ### 7.1. Les microservices individuels
@@ -269,44 +314,65 @@ Base de données : base dédiée (PostgreSQL).
 
 #### Microservice 4 -- Waste Management Service (Membre 4)
 
-**Responsabilité :** gérer le référentiel des catégories de déchets, les règles de tri, les consignes de séparation et les informations de valorisation. Il décrit **comment trier** ; il n'analyse pas d'image (rôle du microservice 6).
+**Responsabilité :** passer d'un catalogue statique à un **moteur de décision de tri**. Le service aide le citoyen à savoir où jeter un objet précis, explique pourquoi, et estime l'impact écologique du recyclage. Il décrit **comment trier** ; il n'analyse pas d'image (rôle du microservice 6).
 
 Fonctionnalités principales :
 
 -   Gérer les catégories : plastique, verre, papier et carton, métal, textile, électronique, encombrants, etc.
--   Gérer les règles de tri par catégorie.
+-   Gérer les objets concrets (boîte de pizza, pile, pot de yaourt...) et les rechercher en français, arabe et anglais (`GET /items/search`).
+-   Gérer les règles de tri « SI condition ALORS décision » et les évaluer par ordre de priorité (`POST /sorting/evaluate`).
 -   Définir les consignes de séparation (préparation avant dépôt, ce qui est accepté ou refusé).
 -   Gérer les informations de valorisation par catégorie.
+-   Estimer l'impact écologique d'une quantité recyclée (`POST /impact/estimate`).
+-   Enregistrer les recherches sans résultat pour que l'administrateur complète le référentiel.
+-   Mettre en cache (Caffeine) les données très lues, avec vidage du cache lors d'une modification.
 -   Exposer le catalogue aux autres services et au frontend.
 
-Données principales :
+Données principales (6 entités) :
 
--   `WasteCategory` : id, code, name, recyclable, active.
--   `SortingRule` : id, categoryCode, ruleText, priority.
--   `SeparationGuideline` : id, categoryCode, title, instructions.
--   `ValorisationInfo` : id, categoryCode, valorisationType, description, sourceReference.
+-   `WasteCategory` : id, code, name, binColor, status, createdAt, updatedAt, updatedBy.
+-   `WasteItem` : id, categoryCode, nameFr, nameAr, nameEn, material, binType, status (BROUILLON, PUBLIÉ, supprimé logiquement), createdAt, updatedAt, updatedBy.
+-   `SortingRule` : id, itemId, priority, conditions (JSON, par exemple `{"clean": false}`), decision (RECYCLER, POUBELLE_ORDINAIRE, DEPOT_DANGEREUX, CENTRE_UNIQUEMENT), explanation, createdAt, updatedAt, updatedBy.
+-   `SeparationGuideline` : id, categoryCode, preparation, accepted, refused.
+-   `ValorisationInfo` : id, categoryCode, process, result, sourceReference.
+-   `ImpactFactor` : id, categoryCode, co2PerKg, energyPerKg, waterPerKg, source.
 
-Les autres services ne conservent que le **code de catégorie** et ne copient pas ce référentiel.
+Traçabilité : les champs `createdAt`, `updatedAt` et `updatedBy` permettent de savoir qui a modifié quoi et quand.
 
-Base de données : base dédiée (PostgreSQL).
+Exemple de décision : le citoyen répond « ma boîte de pizza est grasse » ; le moteur teste la règle 1 (sale ?), elle correspond ; le service répond `POUBELLE_ORDINAIRE` avec l'explication « Un carton souillé par des graisses ne peut pas être recyclé ».
 
-#### Microservice 5 -- Notification & User Activity Service (Membre 5)
+Les autres services ne conservent que le **code de catégorie** et ne copient pas ce référentiel. Les chiffres d'impact sont des **estimations** issues de sources publiques citées (par exemple ADEME ou EPA).
 
-**Responsabilité :** informer les utilisateurs des événements importants et conserver l'historique de leurs activités.
+Base de données : base dédiée (PostgreSQL). Ce microservice n'a aucune dépendance vis-à-vis d'un autre : les autres services l'appellent seulement quand ils ont besoin d'une information.
+
+#### Microservice 5 -- Community Messaging & Events Service (Membre 5)
+
+**Responsabilité :** faire vivre la communauté des citoyens : messagerie entre citoyens et organisation d'événements de collecte.
 
 Fonctionnalités principales :
 
--   Informer le citoyen des changements de statut.
--   Informer le collecteur des nouvelles affectations et le responsable de centre des livraisons attendues.
--   Gérer l'historique des notifications (lues, non lues).
--   Consulter l'historique des activités : signalements, collectes volontaires, demandes, dépôts.
+-   Envoyer et recevoir des messages privés ; créer des conversations entre plusieurs citoyens.
+-   Ouvrir un espace de discussion associé à un événement ou à une demande de collecte.
+-   Signaler ou bloquer un utilisateur en cas d'abus.
+-   Créer un événement de collecte (titre, description, date, heure, lieu, types de déchets, nombre maximal de participants).
+-   Consulter les événements à proximité ; s'inscrire ou annuler sa participation ; gérer la liste des participants.
+-   Suivre l'état de l'événement : `PLANNED`, `FULL`, `IN_PROGRESS`, `COMPLETED`, `CANCELLED`.
+-   Publier un compte rendu (participants, quantités collectées).
+-   Produire les notifications dans l'application (nouveau message, inscription, changement d'état).
 
 Données principales :
 
--   `Notification` : id, eventId, recipientId, title, message, type, relatedRequestId, read, createdAt.
--   `UserActivity` : id, eventId, userId, activityType, relatedId, relatedType, summary, occurredAt.
+-   `Conversation` : id, type (PRIVATE, GROUP, EVENT), eventId, createdAt.
+-   `ConversationParticipant` : id, conversationId, userId, joinedAt.
+-   `Message` : id, conversationId, senderId, content, sentAt, read.
+-   `UserBlock` : id, blockerId, blockedUserId, createdAt.
+-   `AbuseReport` : id, reporterId, reportedUserId, messageId, reason, status, createdAt.
+-   `CollectionEvent` : id, organizerId, title, description, eventDate, location, wasteCategories, maxParticipants, status, createdAt.
+-   `EventRegistration` : id, eventId, citizenId, status (REGISTERED, CANCELLED), registeredAt.
+-   `EventSummary` : id, eventId, participantsCount, collectedQuantities (catégorie, quantité, unité), comment, publishedAt.
+-   `Notification` : id, recipientId, title, message, type, relatedId, read, createdAt.
 
-Base de données : base dédiée (MongoDB : documents autonomes, écritures fréquentes, lecture par utilisateur).
+Base de données : base dédiée (MongoDB : documents autonomes, écritures fréquentes, lecture par conversation ou par utilisateur).
 
 ### 7.2. Microservice 6 -- AI Waste Intelligence Service (collectif, technologie avancée)
 
@@ -322,7 +388,7 @@ Fonctionnalités :
 -   Conservation des analyses et mise à disposition par identifiant.
 -   Script d'évaluation sur un petit jeu d'images de test préparé par l'équipe.
 
-**Frontière avec le microservice 4 :** le microservice 6 répond « de quelle catégorie s'agit-il ? » en retournant un code de catégorie. Le microservice 4 répond « comment la trier ? » à partir de ce code. Aucune règle de tri n'est stockée dans le microservice 6.
+**Frontière avec le microservice 4 :** le microservice 6 répond « de quelle catégorie s'agit-il ? » en retournant un code de catégorie. Le microservice 4 répond « comment la trier ? » à partir de ce code (règles, consignes, impact). Aucune règle de tri n'est stockée dans le microservice 6.
 
 Technologie : Python et FastAPI ; OpenCLIP ou un modèle de Hugging Face Transformers ; modèle pré-entraîné exécuté localement.
 
@@ -339,7 +405,7 @@ Base de données : base dédiée (PostgreSQL).
 
 ### 7.3. Composants d'infrastructure
 
--   **Frontend :** angular.
+-   **Frontend :** Angular.
 -   **API Gateway :** point d'entrée unique.
 -   **Eureka Discovery Server :** découverte des services.
 -   **Config Server :** configuration centralisée.
@@ -357,9 +423,10 @@ Ces composants ne sont pas des microservices métier supplémentaires.
 | MS1 → MS4 | Synchrone, OpenFeign | Vérification du code de catégorie, consignes de tri | Liste de catégories mise en cache ; consignes non affichées |
 | MS1 → MS2 | Synchrone, OpenFeign | Création d'une opération à la validation (nettoyage, collecte, ramassage volontaire) | Validation annulée, erreur 503, nouvel essai |
 | MS1 → MS3 | Synchrone, OpenFeign | Livraison attendue pour un dépôt dans un centre | Orientation refusée ; la collecte reste possible |
-| MS1, MS2, MS3, MS6 → MS5 | Asynchrone, RabbitMQ | Événements : demande créée, validée, opération planifiée, collecte réalisée, réception, analyse terminée | Messages conservés dans une file durable, traités au redémarrage |
+| MS1, MS2, MS3, MS6 → MS5 | Asynchrone, RabbitMQ | Événements : demande créée, validée, opération planifiée, collecte réalisée, réception, analyse terminée (notifications dans l'application) | Messages conservés dans une file durable, traités au redémarrage |
 | MS2, MS3 → MS1 | Asynchrone, RabbitMQ | Mise à jour du statut affiché au citoyen | File durable, rattrapage au redémarrage |
-| Frontend → Gateway → MS3, MS4 | Synchrone, REST | Recherche de centres par catégorie ; catalogue et consignes | Message d'erreur sur la page concernée |
+| Frontend → Gateway → MS3, MS4 | Synchrone, REST | Recherche de centres par catégorie ; catalogue, recherche d'objets, décision de tri, consignes, impact | Message d'erreur sur la page concernée |
+| Frontend → Gateway → MS5 | Synchrone, REST (et temps réel si possible) | Messagerie, événements, inscriptions, comptes rendus | Message d'erreur sur la page concernée |
 
 Les résultats d'analyse du microservice 6 sont consultables par identifiant par les autres services qui en ont besoin ; MS1 est le principal consommateur.
 
@@ -373,6 +440,7 @@ Les résultats d'analyse du microservice 6 sont consultables par identifiant par
 2.  Le microservice 6 suggère « Plastique » ; le citoyen confirme et indique 3 kg. Les consignes de tri du microservice 4 s'affichent.
 3.  Le citoyen choisit la collecte ; un agent valide ; un collecteur est affecté et un créneau est fixé.
 4.  Le collecteur confirme la récupération de 2,8 kg ; le citoyen est notifié ; le tableau de bord est mis à jour.
+5.  Le microservice 4 estime l'impact : « Grâce à toi, X kg de CO₂ ont été évités » (estimation).
 
 ### Scénario 2 -- Signalement d'une poubelle débordante
 
@@ -400,14 +468,36 @@ Même déroulement que le scénario 2, avec la catégorie « Dépôt sauvage ».
 3.  Après le dépôt, le responsable du centre confirme la quantité reçue.
 4.  L'opération apparaît dans l'historique du citoyen et dans les statistiques.
 
+### Scénario 6 -- Où jeter cet objet ? (moteur de décision de tri)
+
+1.  Un citoyen tape « pizza » (ou « علبة بيتزا » en arabe) dans la barre de recherche ; le microservice 4 retrouve l'objet « Boîte de pizza ».
+2.  Le citoyen répond « ma boîte est grasse » ; le moteur teste les règles par priorité.
+3.  Le service répond `POUBELLE_ORDINAIRE` avec l'explication « Un carton souillé par des graisses ne peut pas être recyclé ».
+4.  Si le citoyen cherche un objet inconnu (« stylo »), la recherche est enregistrée pour que l'administrateur ajoute l'objet.
+
+### Scénario 7 -- Événement de collecte « Clean-up Ariana »
+
+1.  Un volontaire crée l'événement « Clean-up Ariana » : samedi à 9 h, lieu, 15 participants, déchets plastiques.
+2.  Les citoyens situés à proximité découvrent l'événement et s'inscrivent ; l'événement passe à `FULL` à 15 inscrits.
+3.  Les participants échangent dans le groupe de discussion de l'événement.
+4.  Le jour prévu, l'événement passe à `IN_PROGRESS` puis la collecte a lieu.
+5.  L'organisateur publie le compte rendu : nombre de participants et quantité collectée ; l'événement passe à `COMPLETED`.
+
+### Scénario 8 -- Messagerie entre citoyens
+
+1.  Une citoyenne a publié une demande de collecte de cartons.
+2.  Un volontaire intéressé lui envoie un message privé pour demander la quantité approximative, confirmer l'adresse et convenir d'un horaire.
+3.  En cas de comportement abusif, l'un des deux peut signaler ou bloquer l'autre.
+
 ## 9. Technologies proposées
 
-| Composant | Technologie  |
+| Composant | Technologie |
 |---|---|
 | Frontend | Angular |
 | Microservices 1 à 5 | Java, Spring Boot |
 | Microservice 6 | Python, FastAPI |
 | Modèle de vision | OpenCLIP ou Hugging Face Transformers |
+| Cache (microservice 4) | Caffeine |
 | Bases de données | PostgreSQL (une base par service) ; MongoDB pour le microservice 5 |
 | API Gateway | Spring Cloud Gateway |
 | Découverte | Netflix Eureka |
@@ -427,29 +517,32 @@ Le choix définitif des versions et bibliothèques est fait au démarrage du dé
 -   Comptes et rôles.
 -   Signalements (dont poubelle débordante), collectes volontaires et demandes de collecte de produits recyclables.
 -   Photos et localisations.
--   Catalogue de catégories, règles et consignes de tri.
+-   Catalogue de catégories et d'objets, moteur de règles de tri, consignes et estimation d'impact.
 -   Classification assistée par IA avec validation humaine.
 -   Affectation, planification, confirmation d'une collecte ou d'une réception.
 -   Référencement de centres et points de dépôt.
--   Notifications et historique d'activités.
+-   Messagerie entre citoyens et événements de collecte (inscription, état, compte rendu).
+-   Notifications dans l'application et historique d'activités.
 -   Tableau de bord avec quelques indicateurs.
 
 ### Hors périmètre
 
 -   Capteurs IoT ou poubelles intelligentes.
 -   Intégration avec les systèmes d'une municipalité ou d'organismes publics.
--   Paiement en ligne, récompenses ou points pour les collectes volontaires.
+-   Paiement en ligne, récompenses ou points pour les collectes volontaires et les événements.
 -   Optimisation avancée des tournées.
 -   Application mobile native.
--   Vérification automatique de la qualité réelle du recyclage ou de la réalité d'une collecte volontaire.
+-   Vérification automatique de la qualité réelle du recyclage ou de la réalité d'une collecte volontaire ou d'un événement.
+-   Modération automatique avancée des messages (la modération repose sur le signalement et sur l'agent).
 -   Reconnaissance parfaite de tous les déchets.
 -   Géolocalisation en temps réel des collecteurs.
 
 ### Hypothèses de démonstration
 
--   Collecteurs, équipes et centres fictifs ; catégories acceptées configurées à la main.
+-   Collecteurs, équipes, centres et événements fictifs ; catégories acceptées configurées à la main.
 -   Images de test issues d'un petit jeu public ou préparées par l'équipe.
 -   Quantités saisies par le citoyen puis corrigées ou confirmées par le collecteur ou le centre.
+-   Facteurs d'impact écologique indicatifs, issus de sources publiques citées.
 -   Opérations simulées dans l'environnement de démonstration.
 
 Il faut éviter de présenter des données fictives comme des données réelles.
@@ -462,10 +555,10 @@ Il faut éviter de présenter des données fictives comme des données réelles.
 | Membre 2 | Collection Management Service | Module de comparaison avant/après |
 | Membre 3 | Recycling Center Service | API et persistance |
 | Membre 4 | Waste Management Service | Intégration du modèle et des prompts de classification |
-| Membre 5 | Notification & User Activity Service | Préparation des images, jeu de test et script d'évaluation |
+| Membre 5 | Community Messaging & Events Service | Préparation des images, jeu de test et script d'évaluation |
 
 Travail commun : contrats API et modèles d'échange, dépôt Git et conventions, infrastructure, frontend et tableau de bord, tests d'intégration, documentation, démonstration et présentation.
 
 ## 12. Résumé du projet
 
-**Smart Waste & Recycling** est une plateforme web intelligente qui permet aux citoyens de signaler les poubelles débordantes et les dépôts sauvages, de déclarer des collectes volontaires de déchets et de demander la collecte de produits recyclables ou de les déposer dans un centre adapté. Un service d'analyse d'images par IA suggère une catégorie ou une situation ; un service dédié fournit les règles et consignes de tri. Les agents valident, les collecteurs réalisent les opérations, les centres confirment les quantités reçues. Le système assure le suivi, les notifications, l'historique d'activités et des statistiques, au sein d'une architecture de six microservices indépendants : cinq individuels et un microservice d'intelligence artificielle réalisé collectivement.
+**Smart Waste & Recycling** est une plateforme web intelligente qui permet aux citoyens de signaler les poubelles débordantes et les dépôts sauvages, de déclarer des collectes volontaires de déchets, de demander la collecte de produits recyclables ou de les déposer dans un centre adapté. Un service d'analyse d'images par IA suggère une catégorie ou une situation ; un moteur de décision de tri indique où jeter un objet précis, explique pourquoi et estime l'impact écologique. Les citoyens communiquent par messagerie et organisent ou rejoignent des événements de collecte. Les agents valident, les collecteurs réalisent les opérations, les centres confirment les quantités reçues. Le système assure le suivi, les notifications, l'historique d'activités et des statistiques, au sein d'une architecture de six microservices indépendants : cinq individuels et un microservice d'intelligence artificielle réalisé collectivement.
