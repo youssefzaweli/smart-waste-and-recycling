@@ -1,0 +1,153 @@
+# =====================================================================
+#  Smart Waste & Recycling - infrastructure avec Docker Compose
+#
+#  cd Backend
+#  docker compose up -d                 démarre tout ce qui est défini ici
+#  docker compose up -d postgres mongodb rabbitmq keycloak   seulement l'infra (services lancés dans l'IDE)
+#  docker compose ps                    état et healthchecks
+#  docker compose logs -f api-gateway   journaux d'un conteneur
+#  docker compose down                  arrête (les volumes restent)
+#  docker compose down -v               arrête ET efface les bases
+#
+#  Depuis le poste :
+#    Gateway (point d'entrée)  http://localhost:8090
+#    Eureka                    http://localhost:8761
+#    Config Server             http://localhost:8888/waste-management-service/default
+#    RabbitMQ (console)        http://localhost:15672   (smartwaste / smartwaste)
+#    Keycloak (console)        http://localhost:8180    (admin / admin)
+#    PostgreSQL                localhost:5432           (postgres / postgres)
+#    MongoDB                   localhost:27017
+#  Entre conteneurs, le NOM DU SERVICE sert d'adresse (postgres, rabbitmq, discovery-server...).
+#  Les valeurs ${VAR:-défaut} se changent dans un fichier .env (voir .env.example).
+# =====================================================================
+name: smartwaste
+
+services:
+
+  # ------------------------------------------------------------ bases et broker
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./docker/postgres/init-databases.sql:/docker-entrypoint-initdb.d/01-init-databases.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  mongodb:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    hostname: smartwaste-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-smartwaste}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-smartwaste}
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:24.0
+    command: start-dev
+    environment:
+      KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN:-admin}
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin}
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak_db
+      KC_DB_USERNAME: ${POSTGRES_USER:-postgres}
+      KC_DB_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    ports:
+      - "8180:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # ------------------------------------------------------------ Spring Cloud
+  discovery-server:
+    build: ./discovery-server
+    image: smartwaste/discovery-server:1.0
+    ports:
+      - "8761:8761"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/localhost/8761' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  config-server:
+    build: ./config-server
+    image: smartwaste/config-server:1.0
+    ports:
+      - "8888:8888"
+    environment:
+      EUREKA_URL: http://discovery-server:8761/eureka/
+    depends_on:
+      discovery-server:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/localhost/8888' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  api-gateway:
+    build: ./api-gateway
+    image: smartwaste/api-gateway:1.0
+    ports:
+      - "8090:8090"
+    environment:
+      EUREKA_URL: http://discovery-server:8761/eureka/
+    depends_on:
+      discovery-server:
+        condition: service_healthy
+
+  # ------------------------------------------------------------ microservices
+  # Chaque membre décommente son bloc quand son service a un Dockerfile.
+  #
+  # waste-management-service:            # MS4 - Youssef
+  #   build: ./waste-management-service
+  #   image: smartwaste/waste-management-service:1.0
+  #   ports:
+  #     - "8084:8084"
+  #   environment:
+  #     EUREKA_URL: http://discovery-server:8761/eureka/
+  #     CONFIG_SERVER_URL: http://config-server:8888
+  #     DB_HOST: postgres
+  #     DB_USER: ${POSTGRES_USER:-postgres}
+  #     DB_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+  #   depends_on:
+  #     config-server:
+  #       condition: service_healthy
+  #     postgres:
+  #       condition: service_healthy
+
+volumes:
+  postgres-data:
+  mongo-data:
+  rabbitmq-data:
