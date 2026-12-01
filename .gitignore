@@ -1,0 +1,11 @@
+# Secrets
+.env
+
+# Build / IDE
+target/
+node_modules/
+.idea/
+*.iml
+.vscode/
+__pycache__/
+venv/

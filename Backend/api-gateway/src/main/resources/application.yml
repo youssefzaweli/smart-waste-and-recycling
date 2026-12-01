@@ -1,0 +1,76 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      # --- CORS : autorise le frontend (React : 3000 ou 5173, Angular : 4200) ---
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:3000"
+              - "http://localhost:5173"
+              - "http://localhost:4200"
+            allowedMethods: [GET, POST, PUT, PATCH, DELETE, OPTIONS]
+            allowedHeaders: "*"
+            maxAge: 3600
+
+      # --- Routes : un préfixe d'URL -> un microservice (nom Eureka) ---
+      routes:
+        # MS1 - Waste Reporting (Emna)
+        - id: waste-reporting-service
+          uri: lb://WASTE-REPORTING-SERVICE
+          predicates:
+            - Path=/api/reports/**,/api/collection-requests/**,/api/volunteer-collections/**
+
+        # MS2 - Collection Management (Ahmed)
+        - id: collection-management-service
+          uri: lb://COLLECTION-MANAGEMENT-SERVICE
+          predicates:
+            - Path=/api/operations/**,/api/collectors/**,/api/teams/**
+
+        # MS3 - Recycling Center (Nawres)
+        - id: recycling-center-service
+          uri: lb://RECYCLING-CENTER-SERVICE
+          predicates:
+            - Path=/api/centers/**,/api/deliveries/**
+
+        # MS4 - Waste Management, moteur de décision de tri (Youssef)
+        - id: waste-management-service
+          uri: lb://WASTE-MANAGEMENT-SERVICE
+          predicates:
+            - Path=/api/waste-categories/**,/api/items/**,/api/sorting/**,/api/guidelines/**,/api/valorisation/**,/api/impact/**
+
+        # MS5 - Notification & User Activity (Ayet)
+        - id: notification-activity-service
+          uri: lb://NOTIFICATION-ACTIVITY-SERVICE
+          predicates:
+            - Path=/api/notifications/**,/api/activities/**,/api/conversations/**,/api/events/**
+
+        # MS6 - AI Waste Intelligence (collectif, FastAPI)
+        - id: ai-waste-intelligence-service
+          uri: lb://AI-WASTE-INTELLIGENCE-SERVICE
+          predicates:
+            - Path=/api/ai/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+
+# Logs de routage : on voit quelle instance reçoit chaque requête (chapitre 5)
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO
+    org.springframework.cloud.loadbalancer: DEBUG
