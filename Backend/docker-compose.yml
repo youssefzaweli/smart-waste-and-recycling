@@ -130,22 +130,22 @@ services:
   # ------------------------------------------------------------ microservices
   # Chaque membre décommente son bloc quand son service a un Dockerfile.
   #
-  # waste-management-service:            # MS4 - Youssef
-  #   build: ./waste-management-service
-  #   image: smartwaste/waste-management-service:1.0
-  #   ports:
-  #     - "8084:8084"
-  #   environment:
-  #     EUREKA_URL: http://discovery-server:8761/eureka/
-  #     CONFIG_SERVER_URL: http://config-server:8888
-  #     DB_HOST: postgres
-  #     DB_USER: ${POSTGRES_USER:-postgres}
-  #     DB_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
-  #   depends_on:
-  #     config-server:
-  #       condition: service_healthy
-  #     postgres:
-  #       condition: service_healthy
+  waste-management-service:            # MS4 - Youssef
+    build: ./waste-management-service
+    image: smartwaste/waste-management-service:1.0
+    ports:
+      - "8084:8084"
+    environment:
+      EUREKA_URL: http://discovery-server:8761/eureka/
+      CONFIG_SERVER_URL: http://config-server:8888
+      DB_HOST: postgres
+      DB_USER: ${POSTGRES_USER:-postgres}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    depends_on:
+      config-server:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
 
 volumes:
   postgres-data:
