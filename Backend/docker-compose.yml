@@ -147,7 +147,31 @@ services:
       postgres:
         condition: service_healthy
 
+  ai-waste-intelligence-service:       # MS6 - collectif (Python / FastAPI / OpenCLIP)
+    build: ./ai-waste-intelligence-service
+    image: smartwaste/ai-waste-intelligence-service:1.0
+    ports:
+      - "8086:8086"
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/ai_intelligence_db
+      EUREKA_SERVER: http://discovery-server:8761/eureka/
+      INSTANCE_HOST: ai-waste-intelligence-service   # adresse annoncée à Eureka = nom du conteneur
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-smartwaste}:${RABBITMQ_PASSWORD:-smartwaste}@rabbitmq:5672/
+      MODEL_BACKEND: ${MODEL_BACKEND:-clip}
+    volumes:
+      - ai-models:/models          # poids du modèle téléchargés une seule fois
+      - ai-uploads:/app/uploads    # photos reçues
+    depends_on:
+      discovery-server:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
 volumes:
   postgres-data:
   mongo-data:
   rabbitmq-data:
+  ai-models:
+  ai-uploads:

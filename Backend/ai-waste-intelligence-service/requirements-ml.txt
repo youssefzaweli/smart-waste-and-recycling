@@ -1,0 +1,4 @@
+# Modèle de vision (gros téléchargement : ~200 Mo de librairies + ~600 Mo de poids au premier lancement).
+# Sans ces paquets, lancez le service avec MODEL_BACKEND=mock (réponses simulées, pour développer et tester).
+torch>=2.2
+open_clip_torch>=2.29
